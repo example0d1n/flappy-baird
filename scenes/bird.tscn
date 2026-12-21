@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bpb387da00krk"]
+
+[ext_resource type="Script" uid="uid://blli8ic62kxo" path="res://bird.gd" id="1_twsrt"]
+[ext_resource type="Texture2D" uid="uid://dx0jhn8baugad" path="res://assets/Google_Dinosaur.png" id="2_hq4t0"]
+[ext_resource type="AudioStream" uid="uid://ro1rt5h5a3r0" path="res://assets/jump.wav" id="5_b7mtg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86yb8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hq4t0")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5qli"]
+radius = 18.0
+height = 52.0
+
+[node name="Bird" type="CharacterBody2D" unique_id=1033399466]
+texture_filter = 1
+script = ExtResource("1_twsrt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1575552341]
+position = Vector2(0.5000004, 2.3841858e-07)
+scale = Vector2(0.068359375, 0.08203125)
+sprite_frames = SubResource("SpriteFrames_86yb8")
+animation = &"flying"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=262680135]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_o5qli")
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=775222304]
+stream = ExtResource("5_b7mtg")
